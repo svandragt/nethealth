@@ -82,13 +82,13 @@ func testDNS() []DNSResult {
 		Key:     "uncached",
 		Name:    fmt.Sprintf("system resolver, uncached (median of %d)", len(uncachedZones)),
 		Elapsed: sysMed, Err: sysErr,
-		WarnAt:  250 * time.Millisecond, BadAt: 600 * time.Millisecond,
+		WarnAt: 250 * time.Millisecond, BadAt: 600 * time.Millisecond,
 	})
 	out = append(out, DNSResult{
 		Key:     "reference",
 		Name:    "1.1.1.1, same test",
 		Elapsed: refMed, Err: refErr,
-		WarnAt:  250 * time.Millisecond, BadAt: 600 * time.Millisecond,
+		WarnAt: 250 * time.Millisecond, BadAt: 600 * time.Millisecond,
 	})
 	return out
 }

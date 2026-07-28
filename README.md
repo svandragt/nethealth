@@ -16,10 +16,14 @@ Go standard library only, no dependencies, no root required.
 go install github.com/svandragt/nethealth@latest
 ```
 
-Or build it locally:
+Or build and install locally:
 
 ```sh
-go build -o nethealth .
+make install          # builds and installs to ~/.local/bin
+make install PREFIX=/usr/local
+make build            # just the binary, in place
+make run              # build and run a full check
+make quick            # build and run the fast check
 ```
 
 ## Use
