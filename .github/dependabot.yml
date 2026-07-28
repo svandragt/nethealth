@@ -1,0 +1,17 @@
+version: 2
+updates:
+  # Keeps the workflow actions current — this is the one that matters here,
+  # since the Go side has no third-party dependencies to update.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: deps
