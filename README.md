@@ -16,6 +16,9 @@ Go standard library only, no dependencies, no root required.
 go install github.com/svandragt/nethealth@latest
 ```
 
+No Go toolchain? Grab a prebuilt binary from the
+[releases page](https://github.com/svandragt/nethealth/releases).
+
 Or build and install locally:
 
 ```sh
@@ -33,6 +36,7 @@ nethealth                              # full run, ~25s
 nethealth -quick                       # skip the speed tests, ~8s
 nethealth -site https://example.com    # time a specific site's page load
 nethealth -no-color                    # plain output
+nethealth -version                     # which build this is
 ```
 
 Run it *while* things are bad. A clean result taken an hour later tells you

@@ -15,10 +15,14 @@ import (
 	"time"
 )
 
+// version is overwritten at build time with -ldflags "-X main.version=..."
+var version = "dev"
+
 var (
-	quick   = flag.Bool("quick", false, "skip throughput and bufferbloat tests (~5s total)")
-	noColor = flag.Bool("no-color", false, "disable ANSI colour")
-	site    = flag.String("site", "https://www.google.com", "website to time a real page load against")
+	quick       = flag.Bool("quick", false, "skip throughput and bufferbloat tests (~5s total)")
+	noColor     = flag.Bool("no-color", false, "disable ANSI colour")
+	site        = flag.String("site", "https://www.google.com", "website to time a real page load against")
+	showVersion = flag.Bool("version", false, "print version and exit")
 )
 
 // Report holds everything measured, so the verdict logic reads cleanly.
@@ -37,6 +41,10 @@ type Report struct {
 
 func main() {
 	flag.Parse()
+	if *showVersion {
+		fmt.Printf("nethealth %s\n", version)
+		return
+	}
 	if *noColor || os.Getenv("NO_COLOR") != "" {
 		disableColor()
 	}
